@@ -1,0 +1,199 @@
+{
+ "Items": 1,
+ "Page": 1,
+ "Items_Per_Page": 100,
+ "Available_Pages": 1,
+ "Available_Items": 1,
+ "Results": [
+  {
+   "Tag": "907516307",
+   "Rank": 1,
+   "Link Date": 46378.8501143904,
+   "Object": {
+    "Id": 1302476220,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJGL30",
+    "Name": "Maintenance Schedule",
+    "Category": {
+     "Object": {
+      "Icon": {
+       "Object": {}
+      }
+     }
+    },
+    "Setting - Access": "",
+    "VM": {
+     "Icon": "https://livestuff.com/Icons/Document/Icon32x32.png",
+     "Icon SVG": "Document_SVG",
+     "Private Icon": "",
+     "Private SVG": "Document_SVG"
+    }
+   },
+   "Intersection": {
+    "Id": 1302476222,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF/MaintenanceSchedule",
+    "Name": "Maintenance Schedule"
+   },
+   "Id": 1302476222,
+   "DRI": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF/MaintenanceSchedule",
+   "Object Id": 1302476220,
+   "Name": "Maintenance Schedule",
+   "Fields": {
+    "Name": "Maintenance Schedule"
+   }
+  },
+  {
+   "Tag": "944823551",
+   "Rank": 1,
+   "Link Date": 46378.820775733,
+   "Object": {
+    "Id": 1302475952,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJGKVK",
+    "Name": "Spare Parts",
+    "Category": {
+     "Object": {
+      "Icon": {
+       "Object": {}
+      }
+     }
+    },
+    "Setting - Access": "",
+    "VM": {
+     "Icon": "https://livestuff.com/Icons/Document/Icon32x32.png",
+     "Icon SVG": "Document_SVG",
+     "Private Icon": "",
+     "Private SVG": "Document_SVG"
+    }
+   },
+   "Intersection": {
+    "Id": 1302475953,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF/SpareParts",
+    "Name": "Spare Parts"
+   },
+   "Id": 1302475953,
+   "DRI": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF/SpareParts",
+   "Object Id": 1302475952,
+   "Name": "Spare Parts",
+   "Fields": {
+    "Name": "Spare Parts"
+   }
+  },
+  {
+   "Tag": "944823551",
+   "Rank": 1,
+   "Link Date": 46378.8209050926,
+   "Object": {
+    "Id": 1302475954,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJGKVM",
+    "Name": "Small Hardware",
+    "Category": {
+     "Object": {
+      "Icon": {
+       "Object": {}
+      }
+     }
+    },
+    "Setting - Access": "",
+    "VM": {
+     "Icon": "https://livestuff.com/Icons/Document/Icon32x32.png",
+     "Icon SVG": "Document_SVG",
+     "Private Icon": "",
+     "Private SVG": "Document_SVG"
+    }
+   },
+   "Intersection": {
+    "Id": 1302475955,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF/SmallHardware",
+    "Name": "Small Hardware"
+   },
+   "Id": 1302475955,
+   "DRI": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF/SmallHardware",
+   "Object Id": 1302475954,
+   "Name": "Small Hardware",
+   "Fields": {
+    "Name": "Small Hardware"
+   }
+  },
+  {
+   "Tag": "1300350412",
+   "Rank": 1,
+   "Link Date": 46378.82099375,
+   "Object": {
+    "Id": 1302475956,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJGKVO",
+    "Name": "AI Conversations",
+    "Category": {
+     "Object": {
+      "Icon": {
+       "Object": {}
+      }
+     }
+    },
+    "Setting - Access": "",
+    "VM": {
+     "Icon": "https://livestuff.com/Icons/Document/Icon32x32.png",
+     "Icon SVG": "Document_SVG",
+     "Private Icon": "",
+     "Private SVG": "Document_SVG"
+    }
+   },
+   "Intersection": {
+    "Id": 1302475957,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF/AIConversations",
+    "Name": "AI Conversations"
+   },
+   "Id": 1302475957,
+   "DRI": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF/AIConversations",
+   "Object Id": 1302475956,
+   "Name": "AI Conversations",
+   "Fields": {
+    "Name": "AI Conversations"
+   }
+  },
+  {
+   "Tag": "944823551",
+   "Rank": 1,
+   "Link Date": 46378.8205748457,
+   "Object": {
+    "Id": 1302475950,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJGKVI",
+    "Name": "Consumables",
+    "Category": {
+     "Object": {
+      "Icon": {
+       "Object": {}
+      }
+     }
+    },
+    "Setting - Access": "",
+    "VM": {
+     "Icon": "https://livestuff.com/Icons/Document/Icon32x32.png",
+     "Icon SVG": "Document_SVG",
+     "Private Icon": "",
+     "Private SVG": "Document_SVG"
+    }
+   },
+   "Intersection": {
+    "Id": 1302475951,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF/Consumables",
+    "Name": "Consumables"
+   },
+   "Id": 1302475951,
+   "DRI": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF/Consumables",
+   "Object Id": 1302475950,
+   "Name": "Consumables",
+   "Fields": {
+    "Name": "Consumables"
+   }
+  }
+ ]
+}

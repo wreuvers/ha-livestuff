@@ -1,0 +1,12 @@
+{
+  "domain": "livestuff",
+  "name": "LiveStuff",
+  "codeowners": ["@wreuvers"],
+  "config_flow": true,
+  "documentation": "https://github.com/wreuvers/ha-livestuff",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/wreuvers/ha-livestuff/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

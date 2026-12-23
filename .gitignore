@@ -1,0 +1,28 @@
+# Virtualenvs
+.venv/
+.venv-ha/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local helper scripts / artifacts (not part of the integration)
+ls_inspect.py
+make_fixtures.py
+fixtures_raw/
+*.log
+*.tmp

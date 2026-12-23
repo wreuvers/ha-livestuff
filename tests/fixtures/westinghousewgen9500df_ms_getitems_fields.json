@@ -1,0 +1,55 @@
+{
+ "Items": 1,
+ "Page": 1,
+ "Items_Per_Page": 100,
+ "Available_Pages": 1,
+ "Available_Items": 1,
+ "Results": [
+  {
+   "Tag": "1302475999",
+   "Rank": 46378.8510252431,
+   "Link Date": 46378.8510313657,
+   "Object": {
+    "Id": 1302476260,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJGKV6/Objects/LJGL44",
+    "Name": "Oil Change"
+   },
+   "Intersection": {
+    "Id": 1302476261,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF/MaintenanceSchedule/OilChange",
+    "Name": "Oil Change"
+   },
+   "Id": 1302476261,
+   "DRI": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF/MaintenanceSchedule/OilChange",
+   "Object Id": 1302476260,
+   "Name": "Oil Change",
+   "Interval Hours": 50,
+   "First Service Hours": 25,
+   "Last Done Hours": 0,
+   "Next Due Hours": 25,
+   "Duration": "",
+   "Estimated Duration": "",
+   "Status": "Upcoming",
+   "Completion Status": "Draft",
+   "Schedule": "",
+   "Description": "",
+   "Category": "Maintenance Schedule",
+   "Fields": {
+    "Name": "Oil Change",
+    "Interval Hours": 50,
+    "First Service Hours": 25,
+    "Last Done Hours": 0,
+    "Next Due Hours": 25,
+    "Duration": "",
+    "Estimated Duration": "",
+    "Status": "Upcoming",
+    "Completion Status": "Draft",
+    "Schedule": "",
+    "Description": "",
+    "Category": "Maintenance Schedule"
+   }
+  }
+ ]
+}

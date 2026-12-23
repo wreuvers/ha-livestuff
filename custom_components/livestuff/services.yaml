@@ -1,0 +1,46 @@
+set_field:
+  name: Set field
+  description: Write a field value on a LiveStuff item (POST <dri>/SetField.json), then refresh.
+  fields:
+    entity_id:
+      name: Entity
+      description: LiveStuff entity whose item (its dri attribute) should be written.
+      selector:
+        entity:
+          integration: livestuff
+    dri:
+      name: DRI
+      description: LiveStuff DRI of the item to write, e.g. /wreuvers/Generators/WestinghouseWGen9500DF.
+      example: /wreuvers/Generators/WestinghouseWGen9500DF
+      selector:
+        text:
+    field:
+      name: Field
+      description: Field name, e.g. Runtime Hours or Service Status.
+      required: true
+      example: Runtime Hours
+      selector:
+        text:
+    value:
+      name: Value
+      description: New value for the field.
+      required: true
+      example: "2.5"
+      selector:
+        text:
+    config_entry_id:
+      name: Config entry
+      description: LiveStuff config entry (cloud) to use. Optional; chosen by DRI when omitted.
+      selector:
+        config_entry:
+          integration: livestuff
+refresh:
+  name: Refresh
+  description: Fetch the configured LiveStuff cloud(s) immediately.
+  fields:
+    config_entry_id:
+      name: Config entry
+      description: LiveStuff config entry (cloud) to refresh. All entries when omitted.
+      selector:
+        config_entry:
+          integration: livestuff

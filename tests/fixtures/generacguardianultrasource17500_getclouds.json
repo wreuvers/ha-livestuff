@@ -1,0 +1,237 @@
+{
+ "Items": 1,
+ "Page": 1,
+ "Items_Per_Page": 100,
+ "Available_Pages": 1,
+ "Available_Items": 1,
+ "Results": [
+  {
+   "Tag": "907516307",
+   "Rank": 1,
+   "Link Date": 46378.8502353781,
+   "Object": {
+    "Id": 1302476232,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJGL3C",
+    "Name": "Maintenance Schedule",
+    "Category": {
+     "Object": {
+      "Icon": {
+       "Object": {}
+      }
+     }
+    },
+    "Setting - Access": "",
+    "VM": {
+     "Icon": "https://livestuff.com/Icons/Document/Icon32x32.png",
+     "Icon SVG": "Document_SVG",
+     "Private Icon": "",
+     "Private SVG": "Document_SVG"
+    }
+   },
+   "Intersection": {
+    "Id": 1302476234,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/Generators/GeneracGuardianUltraSource17500/MaintenanceSchedule",
+    "Name": "Maintenance Schedule"
+   },
+   "Id": 1302476234,
+   "DRI": "https://livestuff.com/wreuvers/Generators/GeneracGuardianUltraSource17500/MaintenanceSchedule",
+   "Object Id": 1302476232,
+   "Name": "Maintenance Schedule",
+   "Fields": {
+    "Name": "Maintenance Schedule"
+   }
+  },
+  {
+   "Tag": "1293158010",
+   "Rank": 1,
+   "Link Date": 46366.5564085648,
+   "Object": {
+    "Id": 1302332508,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJDI70",
+    "Name": "AI Prompts",
+    "Category": {
+     "Object": {
+      "Icon": {
+       "Object": {}
+      }
+     }
+    },
+    "Setting - Access": "",
+    "VM": {
+     "Icon": "https://livestuff.com/Icons/Document/Icon32x32.png",
+     "Icon SVG": "Document_SVG",
+     "Private Icon": "",
+     "Private SVG": "Document_SVG"
+    }
+   },
+   "Intersection": {
+    "Id": 1302332509,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/LittleHogEquipment/GeneracGuardianUltraSource17500/AIPrompts",
+    "Name": "AI Prompts"
+   },
+   "Id": 1302332509,
+   "DRI": "https://livestuff.com/wreuvers/LittleHogEquipment/GeneracGuardianUltraSource17500/AIPrompts",
+   "Object Id": 1302332508,
+   "Name": "AI Prompts",
+   "Fields": {
+    "Name": "AI Prompts"
+   }
+  },
+  {
+   "Tag": "1300350412",
+   "Rank": 1,
+   "Link Date": 46345.7732677083,
+   "Object": {
+    "Id": 1302156092,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJ9Q2K",
+    "Name": "AI Conversations",
+    "Category": {
+     "Object": {
+      "Icon": {
+       "Object": {}
+      }
+     }
+    },
+    "Setting - Access": "",
+    "VM": {
+     "Icon": "https://livestuff.com/Icons/Document/Icon32x32.png",
+     "Icon SVG": "Document_SVG",
+     "Private Icon": "",
+     "Private SVG": "Document_SVG"
+    }
+   },
+   "Intersection": {
+    "Id": 1302156093,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/LittleHogEquipment/GeneracGuardianUltraSource17500/AIConversations",
+    "Name": "AI Conversations"
+   },
+   "Id": 1302156093,
+   "DRI": "https://livestuff.com/wreuvers/LittleHogEquipment/GeneracGuardianUltraSource17500/AIConversations",
+   "Object Id": 1302156092,
+   "Name": "AI Conversations",
+   "Fields": {
+    "Name": "AI Conversations"
+   }
+  },
+  {
+   "Tag": "1066596909",
+   "Rank": 1,
+   "Link Date": 46345.773249537,
+   "Object": {
+    "Id": 1302156090,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJ9Q2I",
+    "Name": "Small Hardware",
+    "Category": {
+     "Object": {
+      "Icon": {
+       "Object": {}
+      }
+     }
+    },
+    "Setting - Access": "",
+    "VM": {
+     "Icon": "https://livestuff.com/Icons/Document/Icon32x32.png",
+     "Icon SVG": "Document_SVG",
+     "Private Icon": "",
+     "Private SVG": "Document_SVG"
+    }
+   },
+   "Intersection": {
+    "Id": 1302156091,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/LittleHogEquipment/GeneracGuardianUltraSource17500/SmallHardware",
+    "Name": "Small Hardware"
+   },
+   "Id": 1302156091,
+   "DRI": "https://livestuff.com/wreuvers/LittleHogEquipment/GeneracGuardianUltraSource17500/SmallHardware",
+   "Object Id": 1302156090,
+   "Name": "Small Hardware",
+   "Fields": {
+    "Name": "Small Hardware"
+   }
+  },
+  {
+   "Tag": "1066596909",
+   "Rank": 1,
+   "Link Date": 46345.7730864583,
+   "Object": {
+    "Id": 1302156086,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJ9Q2E",
+    "Name": "Consumables",
+    "Category": {
+     "Object": {
+      "Icon": {
+       "Object": {}
+      }
+     }
+    },
+    "Setting - Access": "",
+    "VM": {
+     "Icon": "https://livestuff.com/Icons/Document/Icon32x32.png",
+     "Icon SVG": "Document_SVG",
+     "Private Icon": "",
+     "Private SVG": "Document_SVG"
+    }
+   },
+   "Intersection": {
+    "Id": 1302156087,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/LittleHogEquipment/GeneracGuardianUltraSource17500/Consumables",
+    "Name": "Consumables"
+   },
+   "Id": 1302156087,
+   "DRI": "https://livestuff.com/wreuvers/LittleHogEquipment/GeneracGuardianUltraSource17500/Consumables",
+   "Object Id": 1302156086,
+   "Name": "Consumables",
+   "Fields": {
+    "Name": "Consumables"
+   }
+  },
+  {
+   "Tag": "1066596909",
+   "Rank": 1,
+   "Link Date": 46345.7732322531,
+   "Object": {
+    "Id": 1302156088,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJ9Q2G",
+    "Name": "Spare Parts",
+    "Category": {
+     "Object": {
+      "Icon": {
+       "Object": {}
+      }
+     }
+    },
+    "Setting - Access": "",
+    "VM": {
+     "Icon": "https://livestuff.com/Icons/Document/Icon32x32.png",
+     "Icon SVG": "Document_SVG",
+     "Private Icon": "",
+     "Private SVG": "Document_SVG"
+    }
+   },
+   "Intersection": {
+    "Id": 1302156089,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/LittleHogEquipment/GeneracGuardianUltraSource17500/SpareParts",
+    "Name": "Spare Parts"
+   },
+   "Id": 1302156089,
+   "DRI": "https://livestuff.com/wreuvers/LittleHogEquipment/GeneracGuardianUltraSource17500/SpareParts",
+   "Object Id": 1302156088,
+   "Name": "Spare Parts",
+   "Fields": {
+    "Name": "Spare Parts"
+   }
+  }
+ ]
+}

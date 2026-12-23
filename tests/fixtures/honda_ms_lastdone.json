@@ -1,0 +1,14 @@
+{
+ "Fallback": "N",
+ "Fallback Icon": "NA",
+ "Fallback Source": "",
+ "Field State": "Not Set",
+ "FieldId": 1302475970,
+ "Formatted Value": "0",
+ "Is Set": "N",
+ "SourceObjectDRI": "https://livestuff.com/wreuvers/Generators/HondaEU3200iGenerator/MaintenanceSchedule/OilChange",
+ "SourceObjectID": 1302476263,
+ "StorageType": "Number",
+ "Value": "",
+ "WriteTo": "Data - Number__Last Done Hours"
+}

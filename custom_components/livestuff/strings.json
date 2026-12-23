@@ -1,0 +1,96 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to LiveStuff",
+        "description": "Enter your LiveStuff API address and login.",
+        "data": {
+          "base_url": "Base URL",
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "cloud": {
+        "title": "Choose a LiveStuff cloud",
+        "description": "Pick one of your top-level clouds, or enter a cloud DRI (e.g. /wreuvers/Generators). Add the integration again for each additional cloud.",
+        "data": {
+          "cloud_dri": "Cloud",
+          "custom_cloud_dri": "Custom cloud DRI",
+          "scan_interval": "Scan interval (minutes)",
+          "include_subclouds": "Include sub-clouds (maintenance schedules)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid username or password.",
+      "cannot_connect": "Cannot connect to LiveStuff.",
+      "unknown": "Unexpected error.",
+      "cloud_required": "Select a cloud or enter a custom cloud DRI.",
+      "cloud_not_found": "That cloud could not be read."
+    },
+    "abort": {
+      "already_configured": "This LiveStuff cloud is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "LiveStuff options",
+        "data": {
+          "scan_interval": "Scan interval (minutes)",
+          "include_subclouds": "Include sub-clouds (maintenance schedules)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "active_item": {
+        "name": "Active item"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Refresh"
+      }
+    }
+  },
+  "services": {
+    "set_field": {
+      "name": "Set field",
+      "description": "Write a field value on a LiveStuff item, then refresh.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "LiveStuff entity whose item should be written."
+        },
+        "dri": {
+          "name": "DRI",
+          "description": "LiveStuff DRI of the item to write."
+        },
+        "field": {
+          "name": "Field",
+          "description": "Field name, e.g. Runtime Hours."
+        },
+        "value": {
+          "name": "Value",
+          "description": "New value for the field."
+        },
+        "config_entry_id": {
+          "name": "Config entry",
+          "description": "LiveStuff config entry (cloud) to use."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Refresh",
+      "description": "Fetch the configured LiveStuff cloud(s) immediately.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Config entry",
+          "description": "LiveStuff config entry (cloud) to refresh. All entries when omitted."
+        }
+      }
+    }
+  }
+}

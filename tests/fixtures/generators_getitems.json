@@ -1,0 +1,105 @@
+{
+ "Items": 4,
+ "Page": 1,
+ "Items_Per_Page": 100,
+ "Available_Pages": 1,
+ "Available_Items": 4,
+ "Results": [
+  {
+   "Tag": "",
+   "Rank": 1,
+   "Link Date": 46378.8185815586,
+   "Object": {
+    "Id": 1044355687,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/Objects/H9S607",
+    "Name": "Westinghouse \u00bb WGen7500 7,500 Watt Portable Generator"
+   },
+   "Intersection": {
+    "Id": 1044355689,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen75007500WattPortableGenerator",
+    "Name": "Westinghouse \u00bb WGen7500 7,500 Watt Portable Generator"
+   },
+   "Id": 1044355689,
+   "DRI": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen75007500WattPortableGenerator",
+   "Object Id": 1044355687,
+   "Name": "Westinghouse \u00bb WGen7500 7,500 Watt Portable Generator",
+   "Fields": {
+    "Name": "Westinghouse \u00bb WGen7500 7,500 Watt Portable Generator"
+   }
+  },
+  {
+   "Tag": "",
+   "Rank": 1,
+   "Link Date": 46378.8185655093,
+   "Object": {
+    "Id": 1301157078,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LIOB86",
+    "Name": "Honda EU3200i Generator"
+   },
+   "Intersection": {
+    "Id": 1301157079,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/Generators/HondaEU3200iGenerator",
+    "Name": "Honda EU3200i Generator"
+   },
+   "Id": 1301157079,
+   "DRI": "https://livestuff.com/wreuvers/Generators/HondaEU3200iGenerator",
+   "Object Id": 1301157078,
+   "Name": "Honda EU3200i Generator",
+   "Fields": {
+    "Name": "Honda EU3200i Generator"
+   }
+  },
+  {
+   "Tag": "",
+   "Rank": 1,
+   "Link Date": 46378.8183650077,
+   "Object": {
+    "Id": 1302156071,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJ9Q1Z",
+    "Name": "Generac Guardian Ultra Source 17500"
+   },
+   "Intersection": {
+    "Id": 1302156072,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/Generators/GeneracGuardianUltraSource17500",
+    "Name": "Generac Guardian Ultra Source 17500"
+   },
+   "Id": 1302156072,
+   "DRI": "https://livestuff.com/wreuvers/Generators/GeneracGuardianUltraSource17500",
+   "Object Id": 1302156071,
+   "Name": "Generac Guardian Ultra Source 17500",
+   "Fields": {
+    "Name": "Generac Guardian Ultra Source 17500"
+   }
+  },
+  {
+   "Tag": "1056901346",
+   "Rank": 1,
+   "Link Date": 46378.8204601852,
+   "Object": {
+    "Id": 1302475948,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJGKVG",
+    "Name": "Westinghouse WGen9500DF"
+   },
+   "Intersection": {
+    "Id": 1302475949,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF",
+    "Name": "Westinghouse WGen9500DF"
+   },
+   "Id": 1302475949,
+   "DRI": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF",
+   "Object Id": 1302475948,
+   "Name": "Westinghouse WGen9500DF",
+   "Fields": {
+    "Name": "Westinghouse WGen9500DF"
+   }
+  }
+ ]
+}
