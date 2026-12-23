@@ -56,12 +56,17 @@ async def main() -> int:
             print("   fields:", {k: f.get(k) for k in keys})
             print("   sub-clouds:", [(s["name"], s["dri"]) for s in item["subclouds"].values()])
             for s in item["maintenance_schedules"]:
-                print(f"   schedule: {s['name']} | {s['dri']} | first={s['first_service_hours']} "
+                print(f"   schedule: {s['name']} | {s['dri']} | recurrence={s['recurrence']} "
                       f"interval={s['interval_hours']} last={s['last_done_hours']} next={s['next_due_hours']} "
                       f"next_eff={s['next_due_hours_effective']} status={s['status']} -> {s['display']}")
         if len(items) != 4:
             errors += 1
             print("ERROR: expected 4 generators")
+        rows = sum(len(i["maintenance_schedules"]) for i in items.values())
+        print(f"\nmaintenance schedule rows: {rows}")
+        if rows != 6:
+            errors += 1
+            print("ERROR: expected 6 maintenance schedule rows")
         print("\nerrors:", errors)
         return errors
 

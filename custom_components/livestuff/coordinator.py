@@ -28,7 +28,6 @@ from .const import (
 _LOGGER = logging.getLogger(__name__)
 
 _SCHEDULE_HOUR_FIELDS = {
-    "first_service_hours": "First Service Hours",
     "interval_hours": "Interval Hours",
     "last_done_hours": "Last Done Hours",
     "next_due_hours": "Next Due Hours",
@@ -87,23 +86,41 @@ def build_schedule(
     sched["status"] = fields.get("Status") or fields.get("Object Status")
     sched["completion_status"] = fields.get("Completion Status")
     sched["schedule"] = fields.get("Schedule")
+    recurrence = fields.get("Recurrence")
+    sched["recurrence"] = str(recurrence).strip() if recurrence else None
     sched["fields"] = fields
+    kind = (sched["recurrence"] or "").lower().replace("_", "-").replace(" ", "-")
+    is_recurring = kind.startswith("recurring")
+    is_one_off = kind in ("one-off", "oneoff")
 
-    # Next Due Hours is not always populated; derive it from the interval rules.
+    # Next Due Hours is not always populated; derive it where the rules allow.
     next_due = sched["next_due_hours"]
     derived = False
+    interval = sched["interval_hours"]
+    last = sched["last_done_hours"]
     if next_due is None:
-        last = sched["last_done_hours"]
         if last:
-            if sched["interval_hours"] is not None:
-                next_due = last + sched["interval_hours"]
+            if interval is not None:
+                next_due = last + interval
                 derived = True
-        elif sched["first_service_hours"] is not None:
-            next_due = sched["first_service_hours"]
-            derived = True
-        elif sched["interval_hours"] is not None:
-            next_due = sched["interval_hours"]
-            derived = True
+        elif is_recurring:
+            # Recurring row never done and no next due: no due point yet.
+            pass
+        elif is_one_off:
+            # One-Off row: Interval Hours holds the hour mark it is due at.
+            if interval is not None:
+                next_due = interval
+                derived = True
+        else:
+            # Legacy rows without Recurrence: use First Service Hours if still
+            # present, otherwise Interval Hours.
+            first = to_number(fields.get("First Service Hours"))
+            if first is not None:
+                next_due = first
+                derived = True
+            elif interval is not None:
+                next_due = interval
+                derived = True
     sched["next_due_hours_effective"] = next_due
     sched["next_due_derived"] = derived
 
@@ -134,11 +151,20 @@ def schedule_display(sched: dict[str, Any]) -> str:
         if remaining == 0:
             return "Due now"
         return f"Due in {_fmt_hours(remaining)} h"
+    recurring = str(sched.get("recurrence") or "").lower().startswith("recurring")
     if sched.get("status"):
         status = str(sched["status"])
         if sched.get("next_due_hours_effective") is not None:
             return f"{status} (due at {_fmt_hours(sched['next_due_hours_effective'])} h)"
+        if recurring and sched.get("interval_hours") is not None:
+            return f"{status} (every {_fmt_hours(sched['interval_hours'])} h)"
         return status
+    if (
+        recurring
+        and sched.get("next_due_hours_effective") is None
+        and sched.get("interval_hours") is not None
+    ):
+        return f"Every {_fmt_hours(sched['interval_hours'])} h"
     if sched.get("next_due_hours_effective") is not None:
         return f"Due at {_fmt_hours(sched['next_due_hours_effective'])} h"
     return "Unknown"

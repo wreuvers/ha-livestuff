@@ -1,0 +1,14 @@
+{
+ "Fallback": "N",
+ "Fallback Icon": "NA",
+ "Fallback Source": "",
+ "Field State": "Set",
+ "FieldId": 1302475970,
+ "Formatted Value": "0",
+ "Is Set": "Y",
+ "SourceObjectDRI": "https://livestuff.com/wreuvers/Generators/WestinghouseWGen9500DF/MaintenanceSchedule/FirstOilChange",
+ "SourceObjectID": 1302476279,
+ "StorageType": "Number",
+ "Value": "",
+ "WriteTo": "Data - Number__Last Done Hours"
+}

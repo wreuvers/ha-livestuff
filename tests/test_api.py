@@ -49,7 +49,7 @@ def test_fields_param_has_no_spaces():
 
 
 def test_single_field_zero_readback():
-    info = load("oilchange_getfieldvalue_lastdone")
+    info = load("firstoilchange_getfieldvalue_lastdone")
     assert info["Value"] == "" and info["Formatted Value"] == "0" and info["Is Set"] == "Y"
     assert single_field_value(info) == "0"
     unset = load("wgen9500df_getfieldvalue_safecontinuouslimit")
@@ -136,8 +136,11 @@ async def test_maintenance_schedule_items_and_empty_cloud():
             )
             c = make_client(s)
             items = await c.async_get_items("/wreuvers/Generators/WestinghouseWGen9500DF/MaintenanceSchedule")
-            assert [i["name"] for i in items] == ["Oil Change"]
-            assert items[0]["fields"]["Last Done Hours"] == 0
+            assert sorted(i["name"] for i in items) == ["First Oil Change", "Oil Change"]
+            first = next(i for i in items if i["name"] == "First Oil Change")
+            assert first["fields"]["Recurrence"] == "One-Off"
+            assert first["fields"]["Last Done Hours"] == 0
+            assert next(i for i in items if i["name"] == "Oil Change")["fields"]["Recurrence"] == "Recurring"
             assert await c.async_get_items(
                 "/wreuvers/Generators/WestinghouseWGen75007500WattPortableGenerator/MaintenanceSchedule"
             ) == []
@@ -148,7 +151,7 @@ async def test_get_field_values_falls_back_to_single_field():
     async with aiohttp.ClientSession(cookie_jar=aiohttp.CookieJar(unsafe=True)) as s:
         with aioresponses() as m:
             m.post(f"{B}/login.do", body=json.dumps(load("login_ok")), headers=LOGIN_HEADERS)
-            m.get(f"{B}{oc}/GetFieldValue.json?Field=Last+Done+Hours", body=json.dumps(load("oilchange_getfieldvalue_lastdone")))
+            m.get(f"{B}{oc}/GetFieldValue.json?Field=Last+Done+Hours", body=json.dumps(load("firstoilchange_getfieldvalue_lastdone")))
             m.get(
                 f"{B}/wreuvers/Generators/WestinghouseWGen9500DF/GetFieldValue.json?Field=Safe+Continuous+Limit",
                 body=json.dumps(load("wgen9500df_getfieldvalue_safecontinuouslimit")),
@@ -170,7 +173,7 @@ async def test_resolve_unset_numbers():
             )
             m.get(
                 f"{B}/wreuvers/Generators/WestinghouseWGen9500DF/MaintenanceSchedule/OilChange/GetFieldValue.json?Field=Last+Done+Hours",
-                body=json.dumps(load("oilchange_getfieldvalue_lastdone")),
+                body=json.dumps(load("firstoilchange_getfieldvalue_lastdone")),
             )
             c = make_client(s)
             f1 = {"Last Done Hours": 0}

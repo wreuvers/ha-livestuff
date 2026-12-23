@@ -1,9 +1,9 @@
 {
- "Items": 1,
+ "Items": 2,
  "Page": 1,
  "Items_Per_Page": 100,
  "Available_Pages": 1,
- "Available_Items": 1,
+ "Available_Items": 2,
  "Results": [
   {
    "Tag": "1302475999",
@@ -25,8 +25,8 @@
    "DRI": "https://livestuff.com/wreuvers/Generators/GeneracGuardianUltraSource17500/MaintenanceSchedule/OilChange",
    "Object Id": 1302476264,
    "Name": "Oil Change",
+   "Recurrence": "Recurring",
    "Interval Hours": 100,
-   "First Service Hours": 8,
    "Last Done Hours": 0,
    "Next Due Hours": 0,
    "Duration": "",
@@ -38,8 +38,54 @@
    "Category": "Maintenance Schedule",
    "Fields": {
     "Name": "Oil Change",
+    "Recurrence": "Recurring",
     "Interval Hours": 100,
-    "First Service Hours": 8,
+    "Last Done Hours": 0,
+    "Next Due Hours": 0,
+    "Duration": "",
+    "Estimated Duration": "",
+    "Status": "Scheduled",
+    "Completion Status": "Draft",
+    "Schedule": "",
+    "Description": "",
+    "Category": "Maintenance Schedule"
+   }
+  },
+  {
+   "Tag": "1302475999",
+   "Rank": 46378.9184523611,
+   "Link Date": 46378.9184562114,
+   "Object": {
+    "Id": 1302476282,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJGL4Q",
+    "Name": "First Oil Change"
+   },
+   "Intersection": {
+    "Id": 1302476283,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/Generators/GeneracGuardianUltraSource17500/MaintenanceSchedule/FirstOilChange",
+    "Name": "First Oil Change"
+   },
+   "Id": 1302476283,
+   "DRI": "https://livestuff.com/wreuvers/Generators/GeneracGuardianUltraSource17500/MaintenanceSchedule/FirstOilChange",
+   "Object Id": 1302476282,
+   "Name": "First Oil Change",
+   "Recurrence": "One-Off",
+   "Interval Hours": 8,
+   "Last Done Hours": 0,
+   "Next Due Hours": 0,
+   "Duration": "",
+   "Estimated Duration": "",
+   "Status": "Scheduled",
+   "Completion Status": "Draft",
+   "Schedule": "",
+   "Description": "",
+   "Category": "Maintenance Schedule",
+   "Fields": {
+    "Name": "First Oil Change",
+    "Recurrence": "One-Off",
+    "Interval Hours": 8,
     "Last Done Hours": 0,
     "Next Due Hours": 0,
     "Duration": "",

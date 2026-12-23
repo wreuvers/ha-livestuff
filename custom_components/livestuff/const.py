@@ -68,8 +68,8 @@ DEFAULT_SUBITEM_FIELDS: tuple[str, ...] = (
     "Schedule",
     "Duration",
     "Estimated Duration",
+    "Recurrence",
     "Interval Hours",
-    "First Service Hours",
     "Last Done Hours",
     "Next Due Hours",
 )
@@ -84,7 +84,6 @@ NUMERIC_CHECK_FIELDS: frozenset[str] = frozenset(
         "Charger Count",
         "Runtime Hours",
         "Interval Hours",
-        "First Service Hours",
         "Last Done Hours",
         "Next Due Hours",
     }

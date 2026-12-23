@@ -19,7 +19,7 @@ def test_manifest():
     d = json.loads((COMP / "manifest.json").read_text())
     assert d["domain"] == "livestuff"
     assert d["name"] == "LiveStuff"
-    assert d["version"] == "0.1.0"
+    assert d["version"] == "0.1.1"
     assert d["config_flow"] is True
     assert d["iot_class"] == "cloud_polling"
     assert d["requirements"] == []

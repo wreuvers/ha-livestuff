@@ -1,9 +1,9 @@
 {
- "Items": 1,
+ "Items": 2,
  "Page": 1,
  "Items_Per_Page": 100,
  "Available_Pages": 1,
- "Available_Items": 1,
+ "Available_Items": 2,
  "Results": [
   {
    "Tag": "1302475999",
@@ -25,16 +25,52 @@
    "DRI": "https://livestuff.com/wreuvers/Generators/HondaEU3200iGenerator/MaintenanceSchedule/OilChange",
    "Object Id": 1302476262,
    "Name": "Oil Change",
+   "Recurrence": "Recurring",
    "Interval Hours": 100,
-   "First Service Hours": 20,
    "Last Done Hours": 0,
    "Next Due Hours": 0,
    "Duration": "",
    "Status": "Scheduled",
    "Fields": {
     "Name": "Oil Change",
+    "Recurrence": "Recurring",
     "Interval Hours": 100,
-    "First Service Hours": 20,
+    "Last Done Hours": 0,
+    "Next Due Hours": 0,
+    "Duration": "",
+    "Status": "Scheduled"
+   }
+  },
+  {
+   "Tag": "1302475999",
+   "Rank": 46378.9184232176,
+   "Link Date": 46378.9184272377,
+   "Object": {
+    "Id": 1302476280,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/CC0JY5/Objects/LJGL4O",
+    "Name": "First Oil Change"
+   },
+   "Intersection": {
+    "Id": 1302476281,
+    "GUID": "<guid>",
+    "Direct Resource Identifier": "https://livestuff.com/wreuvers/Generators/HondaEU3200iGenerator/MaintenanceSchedule/FirstOilChange",
+    "Name": "First Oil Change"
+   },
+   "Id": 1302476281,
+   "DRI": "https://livestuff.com/wreuvers/Generators/HondaEU3200iGenerator/MaintenanceSchedule/FirstOilChange",
+   "Object Id": 1302476280,
+   "Name": "First Oil Change",
+   "Recurrence": "One-Off",
+   "Interval Hours": 20,
+   "Last Done Hours": 0,
+   "Next Due Hours": 0,
+   "Duration": "",
+   "Status": "Scheduled",
+   "Fields": {
+    "Name": "First Oil Change",
+    "Recurrence": "One-Off",
+    "Interval Hours": 20,
     "Last Done Hours": 0,
     "Next Due Hours": 0,
     "Duration": "",

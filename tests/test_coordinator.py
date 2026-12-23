@@ -29,8 +29,8 @@ class FakeClient:
     def __init__(self):
         self.calls = []
         self.single = {
-            ("/wreuvers/Generators/WestinghouseWGen9500DF/MaintenanceSchedule/OilChange", "Last Done Hours"): load(
-                "oilchange_getfieldvalue_lastdone"
+            ("/wreuvers/Generators/WestinghouseWGen9500DF/MaintenanceSchedule/FirstOilChange", "Last Done Hours"): load(
+                "firstoilchange_getfieldvalue_lastdone"
             ),
             ("/wreuvers/Generators/HondaEU3200iGenerator/MaintenanceSchedule/OilChange", "Last Done Hours"): load(
                 "honda_ms_lastdone"
@@ -109,29 +109,59 @@ async def test_coordinator_model_four_generators():
     assert w["fields"]["Service Status"] == "OK"
     assert w["fields"]["Safe Continuous Limit"] is None  # bulk 0 but Is Set N
     assert w["fields"]["Brand"] is None  # "" -> None
-    [s] = w["maintenance_schedules"]
-    assert s["name"] == "Oil Change"
-    assert (s["first_service_hours"], s["interval_hours"], s["last_done_hours"], s["next_due_hours"]) == (25, 50, 0, 25)
-    assert s["hours_remaining"] == 23
-    assert s["display"] == "Due in 23 h"
-    assert s["status"] == "Upcoming"
+    rows = {s["name"]: s for s in w["maintenance_schedules"]}
+    assert set(rows) == {"First Oil Change", "Oil Change"}
+    first = rows["First Oil Change"]
+    assert first["recurrence"] == "One-Off"
+    assert (first["interval_hours"], first["last_done_hours"], first["next_due_hours"]) == (25, 0, 25)
+    assert first["hours_remaining"] == 23
+    assert first["display"] == "Due in 23 h"
+    assert first["status"] == "Upcoming"
+    rec = rows["Oil Change"]
+    assert rec["recurrence"] == "Recurring"
+    assert rec["interval_hours"] == 50
+    assert rec["next_due_hours"] is None and rec["next_due_hours_effective"] is None
+    assert rec["display"] == "Scheduled (every 50 h)"
+    assert "first_service_hours" not in rec
 
     h = items["/wreuvers/Generators/HondaEU3200iGenerator"]
-    [s] = h["maintenance_schedules"]
-    assert s["first_service_hours"] == 20 and s["interval_hours"] == 100
-    assert s["last_done_hours"] is None and s["next_due_hours"] is None
-    assert s["next_due_hours_effective"] == 20 and s["next_due_derived"] is True
-    assert s["display"] == "Scheduled (due at 20 h)"  # Runtime Hours unset -> no remaining
+    rows = {s["name"]: s for s in h["maintenance_schedules"]}
+    assert rows["First Oil Change"]["recurrence"] == "One-Off"
+    assert rows["First Oil Change"]["interval_hours"] == 20
+    assert rows["First Oil Change"]["next_due_hours_effective"] == 20
+    assert rows["First Oil Change"]["display"] == "Scheduled (due at 20 h)"  # Runtime Hours unset
+    assert rows["Oil Change"]["recurrence"] == "Recurring"
+    assert rows["Oil Change"]["interval_hours"] == 100
+    assert rows["Oil Change"]["display"] == "Scheduled (every 100 h)"
 
     g = items["/wreuvers/Generators/GeneracGuardianUltraSource17500"]
     assert g["fields"]["Brand"] == "GENERAC"
-    assert g["maintenance_schedules"][0]["next_due_hours_effective"] == 8
+    rows = {s["name"]: s for s in g["maintenance_schedules"]}
+    assert rows["First Oil Change"]["display"] == "Scheduled (due at 8 h)"
+    assert rows["Oil Change"]["display"] == "Scheduled (every 100 h)"
     # moved item keeps old sub-cloud prefixes, discovered via GetClouds
     assert any(d.startswith("/wreuvers/LittleHogEquipment/") for d in g["subclouds"])
 
     w7 = items["/wreuvers/Generators/WestinghouseWGen75007500WattPortableGenerator"]
     assert w7["maintenance_schedules"] == []
     assert any(d.startswith("/wreuvers/LittleHogEquipment/") for d in w7["subclouds"])
+
+    all_rows = [s for i in items.values() for s in i["maintenance_schedules"]]
+    assert len(all_rows) == 6
+    # Recurrence is requested; First Service Hours is no longer requested
+    ms_calls = [c for c in client.calls if c[0] == "GetItems" and c[1].endswith("MaintenanceSchedule")]
+    assert ms_calls and all("Recurrence" in c[2] and "First Service Hours" not in c[2] for c in ms_calls)
+
+
+async def test_schedule_attributes_expose_recurrence():
+    from custom_components.livestuff.entity import item_attributes, schedule_attributes
+
+    data = await make_coordinator(FakeClient()).async_fetch_cloud()
+    attrs = item_attributes(data["items"]["/wreuvers/Generators/WestinghouseWGen9500DF"])
+    got = {s["name"]: s["recurrence"] for s in attrs["maintenance_schedules"]}
+    assert got == {"Oil Change": "Recurring", "First Oil Change": "One-Off"}
+    for s in data["items"]["/wreuvers/Generators/HondaEU3200iGenerator"]["maintenance_schedules"]:
+        assert "recurrence" in schedule_attributes(s)
 
 
 async def test_include_subclouds_false_skips_subclouds():
@@ -149,13 +179,22 @@ def _sched(fields, runtime):
 @pytest.mark.parametrize(
     "fields,runtime,remaining,display",
     [
-        ({"Next Due Hours": 25, "Status": "Upcoming"}, 2, 23, "Due in 23 h"),
-        ({"Next Due Hours": 25}, 25, 0, "Due now"),
-        ({"Next Due Hours": 25}, 30, -5, "Overdue by 5 h"),
-        ({"Next Due Hours": "50", "Runtime Hours": None}, "12.5", 37.5, "Due in 37.5 h"),
+        # One-Off rows
+        ({"Recurrence": "One-Off", "Interval Hours": 25, "Next Due Hours": 25, "Status": "Upcoming"}, 2, 23, "Due in 23 h"),
+        ({"Recurrence": "One-Off", "Interval Hours": 25, "Next Due Hours": 25}, 25, 0, "Due now"),
+        ({"Recurrence": "One-Off", "Interval Hours": 25, "Next Due Hours": 25}, 30, -5, "Overdue by 5 h"),
+        ({"Recurrence": "One-Off", "Interval Hours": 20, "Status": "Scheduled"}, None, None, "Scheduled (due at 20 h)"),
+        ({"Recurrence": "One-Off", "Interval Hours": 20, "Status": "Scheduled"}, 5, 15, "Due in 15 h"),
+        ({"Recurrence": "One-Off", "Interval Hours": 25, "Next Due Hours": 25}, None, None, "Due at 25 h"),
+        # Recurring rows
+        ({"Recurrence": "Recurring", "Interval Hours": 50, "Status": "Scheduled"}, 2, None, "Scheduled (every 50 h)"),
+        ({"Recurrence": "Recurring", "Interval Hours": 50, "Status": "Scheduled"}, None, None, "Scheduled (every 50 h)"),
+        ({"Recurrence": "Recurring", "Interval Hours": 50, "Next Due Hours": 75}, 60, 15, "Due in 15 h"),
+        ({"Recurrence": "Recurring", "Interval Hours": 50, "Last Done Hours": 25}, 60, 15, "Due in 15 h"),
+        ({"Recurrence": "Recurring", "Interval Hours": 100}, None, None, "Every 100 h"),
+        # Legacy rows without Recurrence
         ({"First Service Hours": 20, "Interval Hours": 100}, 5, 15, "Due in 15 h"),
-        ({"First Service Hours": 20, "Interval Hours": 100, "Last Done Hours": 20}, 50, 70, "Due in 70 h"),
-        ({"Next Due Hours": 25}, None, None, "Due at 25 h"),
+        ({"Next Due Hours": "50"}, "12.5", 37.5, "Due in 37.5 h"),
         ({"Status": "Scheduled"}, None, None, "Scheduled"),
         ({}, None, None, "Unknown"),
     ],
@@ -164,6 +203,11 @@ def test_hours_remaining(fields, runtime, remaining, display):
     s = _sched(fields, runtime)
     assert s["hours_remaining"] == remaining
     assert s["display"] == display
+
+
+def test_recurrence_normalized():
+    assert _sched({"Recurrence": " One-Off "}, None)["recurrence"] == "One-Off"
+    assert _sched({}, None)["recurrence"] is None
 
 
 def test_normalize_fields_empty_string():

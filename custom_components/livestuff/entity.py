@@ -56,7 +56,7 @@ def schedule_attributes(sched: dict[str, Any]) -> dict[str, Any]:
         "dri": sched["dri"],
         "item_id": sched.get("item_id"),
         "parent_dri": sched.get("parent_dri"),
-        "first_service_hours": sched.get("first_service_hours"),
+        "recurrence": sched.get("recurrence"),
         "interval_hours": sched.get("interval_hours"),
         "last_done_hours": sched.get("last_done_hours"),
         "next_due_hours": sched.get("next_due_hours"),
